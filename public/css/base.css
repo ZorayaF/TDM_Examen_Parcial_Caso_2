@@ -1,0 +1,84 @@
+/* Variables de color y fuentes */
+:root {
+  --primario: #6f4e37; /* Color Café */
+  --secundario: #ecb159; /* Dorado/Crema */
+  --oscuro: #2d2727;
+  --claro: #f8f4ea;
+  --fuente-titulos: "Playfair Display", serif;
+  --fuente-cuerpo: "Poppins", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--claro);
+  color: var(--oscuro);
+  line-height: 1.6;
+  scroll-behavior: smooth; /* Para que el menú se mueva suave */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+ul {
+  list-style: none;
+}
+
+/* Ajuste global para que los enlaces no queden debajo del header */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Esto empuja las secciones hacia abajo al hacer clic en el menú */
+}
+
+/* 1. HEADER FIJO CON BARRITA ANIMADA */
+.navbar {
+  position: fixed; /* Se queda fijo arriba siempre */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px; /* Tamaño fijo para calcular bien los espacios */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10%;
+  background: rgba(255, 255, 255, 0.95); /* Casi blanco sólido */
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  position: relative;
+  font-weight: 500;
+  color: var(--oscuro);
+  padding: 0.5rem 0;
+}
+
+/* La barrita pequeña debajo de las opciones */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--secundario); /* Color dorado/crema */
+  transition: width 0.3s ease; /* Animación suave */
+}
+
+.nav-links a:hover::after {
+  width: 100%; /* La barrita crece al pasar el mouse */
+}
+body {
+  padding-top: 80px; /* Compensa el espacio del header fijo */
+}

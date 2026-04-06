@@ -1,0 +1,104 @@
+/* 1. EL HEADER (El contenedor principal que se queda pegado) */
+header {
+  position: fixed; /* ¡Esta es la regla mágica! */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(
+    255,
+    255,
+    255,
+    0.95
+  ); /* Fondo casi sólido para tapar el contenido que pasa por debajo */
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08); /* Sombra elegante */
+  z-index: 1000; /* Asegura que siempre esté por encima de todo */
+}
+
+/* 2. LA NAVBAR (Organiza los elementos adentro del header) */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10%;
+  height: 80px; /* Altura fija para el menú */
+}
+
+/* 3. EL LOGO */
+.logo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primario);
+}
+
+/* 4. LOS ENLACES Y LA BARRITA ANIMADA */
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  position: relative;
+  font-weight: 500;
+  color: var(--oscuro);
+  padding: 0.5rem 0;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primario);
+}
+
+/* La barrita debajo del texto */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--secundario);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Hero Banner */
+.hero {
+  height: 80vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=2078&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero h1 {
+  font-family: var(--fuente-titulos);
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+/* Regla maestra para todas las secciones */
+section {
+  min-height: 100vh; /* Ocupa el 100% del alto de la pantalla */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centra todo verticalmente */
+  align-items: center; /* Centra todo horizontalmente */
+  padding: 2rem 10%;
+}
+
+/* Ajuste específico para el Hero (Banner) para que no se sume al header */
+.hero {
+  min-height: 100vh;
+  padding-top: 80px; /* Compensa el espacio del header fijo */
+  width: 100%;
+  /* Tus estilos de fondo e imagen van aquí... */
+}
